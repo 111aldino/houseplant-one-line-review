@@ -16,6 +16,10 @@ ENTRY = (
     "willpower than his care. 3/5, would photosynthesize again."
 )
 
+# The gate requires 1-199 characters of UTF-8 text; enforce it here so a
+# future edit to the line fails loudly instead of submitting an invalid entry.
+assert 1 <= len(ENTRY) <= 199, f"entry is {len(ENTRY)} chars, must be 1-199"
+
 
 def main() -> None:
     out_dir = "/output"
